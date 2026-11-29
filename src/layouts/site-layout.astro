@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
+import '../styles/site.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'Factory Toolbox — Playbook Registry',
+  description = 'Find reusable playbooks for AI agents.',
+} = Astro.props
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('factory-toolbox-theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-navigation" href="#main-content">Skip to content</a>
+    <header class="site-bar">
+      <div class="page-frame site-bar-inner">
+        <a class="site-name" href="/">Factory Toolbox</a>
+        <select class="theme-select" aria-label="Color theme" data-theme-select hidden>
+          <option value="system">System theme</option>
+          <option value="light">Light mode</option>
+          <option value="dark">Dark mode</option>
+        </select>
+      </div>
+    </header>
+    <main id="main-content"><slot /></main>
+  </body>
+</html>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-theme-select]')
+  if (select) {
+    const root = document.documentElement
+    select.value = root.dataset.theme ?? 'system'
+    select.hidden = false
+
+    select.addEventListener('change', () => {
+      const theme = select.value
+      if (theme === 'system') delete root.dataset.theme
+      else root.dataset.theme = theme
+
+      try {
+        if (theme === 'system') localStorage.removeItem('factory-toolbox-theme')
+        else localStorage.setItem('factory-toolbox-theme', theme)
+      } catch {}
+    })
+  }
+</script>

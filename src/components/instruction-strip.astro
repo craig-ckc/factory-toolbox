@@ -1,0 +1,54 @@
+---
+interface Props {
+  instruction: string
+  markdownPath: string
+  copyLabel: string
+  linkLabel: string
+}
+
+const { instruction, markdownPath, copyLabel, linkLabel } = Astro.props
+const url = new URL(markdownPath, Astro.site ?? Astro.url).href
+---
+<div class="instruction-strip" data-instruction-strip>
+  <p class="instruction-line" data-instruction-line>{instruction + ' '}<a href={markdownPath} aria-label={linkLabel + ' at ' + url}>{url}</a></p>
+  <button class="instruction-copy" type="button" aria-label={copyLabel} title={copyLabel} data-instruction-copy hidden>
+    <span class="clipboard-symbol" aria-hidden="true"></span>
+  </button>
+  <span class="sr-only" role="status" data-instruction-status></span>
+</div>
+
+<script>
+  for (const strip of document.querySelectorAll('[data-instruction-strip]')) {
+    const line = strip.querySelector('[data-instruction-line]')
+    const button = strip.querySelector<HTMLButtonElement>('[data-instruction-copy]')
+    const status = strip.querySelector('[data-instruction-status]')
+    if (!line || !button || !status) continue
+
+    const label = button.title
+    let timer: number | undefined
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      window.clearTimeout(timer)
+      try {
+        await navigator.clipboard.writeText(line.textContent ?? '')
+        button.dataset.copied = ''
+        button.title = 'Copied'
+        status.textContent = 'Instruction copied.'
+      } catch {
+        const selection = window.getSelection()
+        const range = document.createRange()
+        range.selectNodeContents(line)
+        selection?.removeAllRanges()
+        selection?.addRange(range)
+        delete button.dataset.copied
+        button.title = 'Copy selected text'
+        status.textContent = 'Instruction selected for manual copying.'
+      }
+      timer = window.setTimeout(() => {
+        delete button.dataset.copied
+        button.title = label
+        status.textContent = ''
+      }, 2500)
+    })
+  }
+</script>

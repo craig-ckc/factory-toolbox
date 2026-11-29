@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content'
-import CopyInstruction from '../../components/CopyInstruction.astro'
-import SiteLayout from '../../layouts/SiteLayout.astro'
+import InstructionStrip from '../../components/instruction-strip.astro'
+import SiteLayout from '../../layouts/site-layout.astro'
 import { getPlaybooks } from '../../lib/catalog'
 
 export async function getStaticPaths() {
@@ -16,22 +16,20 @@ const { title, description, resources, name } = entry.data
 const { Content } = await render(entry)
 ---
 <SiteLayout title={title + ' — Factory Toolbox'} description={description}>
-  <div class="site-container detail">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="page-frame playbook-page">
+    <nav class="document-navigation" aria-label="Breadcrumb">
       <a href="/#playbooks">Registry</a>
     </nav>
-
-    <header class="detail-heading">
-      <h1 class="page-title" id="playbook-title">{title}</h1>
-      <CopyInstruction
+    <h1 class="document-title" id="playbook-title">{title}</h1>
+    <div class="document-instruction">
+      <InstructionStrip
         copyLabel="Copy playbook instruction"
         instruction="Follow"
         markdownPath={'/playbooks/' + name + '.md'}
         linkLabel="Raw Markdown"
       />
-    </header>
-
-    <article class="prose" aria-labelledby="playbook-title">
+    </div>
+    <article class="playbook-content" aria-labelledby="playbook-title">
       <Content />
       {resources.length > 0 && (
         <section aria-labelledby="resources">

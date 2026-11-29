@@ -1,7 +1,7 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro'
-import CopyInstruction from '../components/CopyInstruction.astro'
-import PlaybookLibrary from '../components/PlaybookLibrary'
+import InstructionStrip from '../components/instruction-strip.astro'
+import PlaybookDirectory from '../components/playbook-directory'
+import SiteLayout from '../layouts/site-layout.astro'
 import { getPlaybooks } from '../lib/catalog'
 
 const playbooks = (await getPlaybooks()).map(({ data }) => ({
@@ -13,20 +13,23 @@ const playbooks = (await getPlaybooks()).map(({ data }) => ({
 }))
 ---
 <SiteLayout>
-  <div class="site-container registry-page">
-    <header class="registry-intro" id="integration">
-      <h1 class="registry-wordmark">Factory <span>Toolbox</span></h1>
-      <CopyInstruction
-        copyLabel="Copy registry instruction"
-        instruction="Find playbooks at"
-        markdownPath="/registry.md"
-        linkLabel="Registry Markdown"
-      />
+  <div class="page-frame registry-page">
+    <header class="registry-masthead">
+      <h1 class="registry-name">Factory <span>Toolbox</span></h1>
+      <p class="registry-description">Reusable playbooks for AI agents. Find a workflow and give it to your agent.</p>
+      <div class="registry-setup" id="integration">
+        <InstructionStrip
+          copyLabel="Copy registry instruction"
+          instruction="Find playbooks at"
+          markdownPath="/registry.md"
+          linkLabel="Registry Markdown"
+        />
+      </div>
     </header>
 
-    <section class="registry-section" id="playbooks" aria-labelledby="playbooks-title">
+    <section class="directory-section" id="playbooks" aria-labelledby="playbooks-title">
       <h2 id="playbooks-title">Playbooks</h2>
-      <PlaybookLibrary client:load playbooks={playbooks} />
+      <PlaybookDirectory client:load playbooks={playbooks} />
     </section>
   </div>
 </SiteLayout>
