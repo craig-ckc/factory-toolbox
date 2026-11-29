@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
+import { BookOpen, Briefcase, GitBranch } from 'lucide-react'
+import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'Factory Toolbox — Playbooks for AI agents',
+  description = 'A searchable library of versioned playbooks for Codex, Claude, Cursor, and any agent that can read Markdown.',
+} = Astro.props
+const repository = 'https://github.com/craig-ckc/factory-toolbox'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8faf8" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="site-container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-symbol"><Briefcase size={18} strokeWidth={2} aria-hidden="true" /></span>
+          <span>Factory<span class="brand-accent"> Toolbox</span></span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="/#playbooks">Playbooks</a>
+          <a href="/#integration">Integration</a>
+        </nav>
+        <a class="button button-small button-secondary github-button" href={repository}>
+          <GitBranch size={17} aria-hidden="true" /> <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <div class="site-container footer-inner">
+        <a class="footer-brand" href="/">
+          <Briefcase size={18} aria-hidden="true" /> Factory Toolbox
+        </a>
+        <nav aria-label="Footer navigation">
+          <a href="/registry.md"><BookOpen size={16} aria-hidden="true" /> Registry</a>
+          <a href={repository}><GitBranch size={16} aria-hidden="true" /> GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

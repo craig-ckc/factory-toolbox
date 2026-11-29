@@ -1,0 +1,35 @@
+{
+  "name": "factory-toolbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "registry:sync": "node scripts/sync-registry.mjs",
+    "check": "node scripts/sync-registry.mjs --check && astro check",
+    "build": "node scripts/sync-registry.mjs --check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.0",
+    "@base-ui/react": "^1.0.0",
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.18.0",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.0"
+  }
+}

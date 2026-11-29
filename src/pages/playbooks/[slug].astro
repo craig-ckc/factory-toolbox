@@ -1,0 +1,69 @@
+---
+import { render } from 'astro:content'
+import { BookOpen, Braces, ChevronRight, FileText } from 'lucide-react'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import { getPlaybooks } from '../../lib/catalog'
+
+export async function getStaticPaths() {
+  return (await getPlaybooks()).map((entry) => ({
+    params: { slug: entry.data.name },
+    props: { entry },
+  }))
+}
+
+const { entry } = Astro.props
+const { title, category, version, description, resources, name } = entry.data
+const { Content, headings } = await render(entry)
+const tone = {
+  Design: 'tone-design',
+  Verification: 'tone-verification',
+  Development: 'tone-development',
+}[category] ?? 'tone-design'
+---
+<SiteLayout title={title + ' — Factory Toolbox'} description={description}>
+  <div class="site-container detail">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#playbooks"><BookOpen size={16} aria-hidden="true" /> Playbooks</a>
+      <ChevronRight size={14} aria-hidden="true" />
+      <span aria-current="page">{title}</span>
+    </nav>
+
+    <header class="detail-header">
+      <div class="detail-labels">
+        <span class:list={['category-tag', tone]}>{category}</span>
+        <span class="version">v{version}</span>
+      </div>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <a class="button button-secondary" href={'/playbooks/' + name + '.md'}><Braces size={18} aria-hidden="true" /> View Markdown</a>
+    </header>
+
+    <div class="detail-grid">
+      <article class="prose">
+        <Content />
+        {resources.length > 0 && (
+          <section aria-labelledby="resources">
+            <h2 id="resources">Supporting resources</h2>
+            <ul class="detail-resources">
+              {resources.map((resource) => (
+                <li><a href={resource.path.slice(2)}><FileText size={18} aria-hidden="true" /> {resource.title}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </article>
+
+      <aside class="detail-aside">
+        <nav aria-labelledby="contents-title">
+          <h2 id="contents-title">On this page</h2>
+          <ul>
+            {headings.filter((heading) => heading.depth === 2).map((heading) => (
+              <li><a href={'#' + heading.slug}>{heading.text}</a></li>
+            ))}
+            {resources.length > 0 && <li><a href="#resources">Supporting resources</a></li>}
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</SiteLayout>
