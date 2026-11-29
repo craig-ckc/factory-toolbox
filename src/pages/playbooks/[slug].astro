@@ -21,21 +21,23 @@ const sections = headings.filter((heading) => heading.depth === 2)
       <a href="/#playbooks">Registry</a>
     </nav>
 
-    <header class="detail-header">
+    <header class="detail-heading flex flex-wrap items-center justify-between">
       <h1 class="page-title">{title}</h1>
-      <p>{description}</p>
-      <div class="detail-actions">
+      <a class="button" href={'/playbooks/' + name + '.md'}>Raw Markdown</a>
+    </header>
+
+    <div class="detail-grid">
+      <section class="detail-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Summary</h2>
+        <p>{description}</p>
+      </section>
+
+      <aside class="detail-aside" aria-label="Playbook information">
         <dl class="detail-meta">
           <div><dt>Category</dt><dd>{category}</dd></div>
           <div><dt>Version</dt><dd class="version">{version}</dd></div>
         </dl>
-        <a class="button" href={'/playbooks/' + name + '.md'}>Raw Markdown</a>
-      </div>
-    </header>
-
-    <div class="detail-grid">
-      {(sections.length > 0 || resources.length > 0) && (
-        <aside class="detail-aside">
+        {(sections.length > 0 || resources.length > 0) && (
           <nav aria-labelledby="contents-title">
             <h2 id="contents-title">On this page</h2>
             <ul>
@@ -45,8 +47,8 @@ const sections = headings.filter((heading) => heading.depth === 2)
               {resources.length > 0 && <li><a href="#resources">Supporting resources</a></li>}
             </ul>
           </nav>
-        </aside>
-      )}
+        )}
+      </aside>
 
       <article class="prose">
         <Content />

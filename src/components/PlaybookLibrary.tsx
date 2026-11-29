@@ -59,7 +59,7 @@ export default function PlaybookLibrary({ playbooks }: { playbooks: Playbook[] }
   }
 
   return (
-    <div className="registry-panel">
+    <div className="registry-directory">
       <div className="registry-controls flex flex-col gap-2.5 sm:flex-row">
         <div className="search-field min-w-0 flex-1">
           <input
@@ -109,15 +109,21 @@ export default function PlaybookLibrary({ playbooks }: { playbooks: Playbook[] }
           </div>
           <ul className="registry-rows" role="list" aria-label="Playbooks">
             {visible.map(({ playbook }) => (
-              <li className="registry-row entry-grid" key={playbook.name}>
-                <div className="min-w-0">
-                  <h2><a href={'/playbooks/' + playbook.name}>{playbook.title}</a></h2>
-                  <p>{playbook.description}</p>
-                </div>
-                <div className="entry-meta">
-                  <span><span className="sr-only">Category: </span>{playbook.category}</span>
-                  <span className="version"><span className="sr-only">Version: </span>{playbook.version}</span>
-                </div>
+              <li key={playbook.name}>
+                <a
+                  className="registry-row entry-grid"
+                  href={'/playbooks/' + playbook.name}
+                  aria-labelledby={'playbook-' + playbook.name}
+                >
+                  <div className="min-w-0">
+                    <h2 id={'playbook-' + playbook.name}>{playbook.title}</h2>
+                    <p>{playbook.description}</p>
+                  </div>
+                  <div className="entry-meta">
+                    <span><span className="sr-only">Category: </span>{playbook.category}</span>
+                    <span className="version"><span className="sr-only">Version: </span>{playbook.version}</span>
+                  </div>
+                </a>
               </li>
             ))}
           </ul>
