@@ -379,7 +379,10 @@ body { min-height: 100vh; }
 
 .prompt [data-registry-url] { color: var(--ink); }
 
-.detail { padding-top: 30px; }
+.detail {
+  max-width: 68ch;
+  padding-top: 30px;
+}
 
 .detail-heading {
   gap: 10px 20px;
@@ -390,68 +393,8 @@ body { min-height: 100vh; }
 
 .detail-heading h1 { overflow-wrap: anywhere; }
 
-.detail-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 192px;
-  align-items: start;
-  gap: 24px clamp(25px, 5vw, 64px);
-  margin-top: 21px;
-}
-
-.detail-summary {
-  grid-column: 1;
-  max-width: 68ch;
-  border-radius: 6px;
-  background: var(--subtle);
-  padding: 12px 15px;
-}
-
-.detail-summary h2, .detail-meta dt {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: .8125rem;
-}
-
-.detail-summary h2 { text-transform: uppercase; }
-.detail-summary p { margin-top: 5px; color: var(--body); line-height: 1.6; }
-
-.detail-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 18px;
-  font-size: .875rem;
-}
-
-.detail-meta dd { margin-top: 3px; overflow-wrap: anywhere; }
-
-.detail-aside {
-  position: sticky;
-  top: 24px;
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  border-left: 1px solid var(--line);
-  padding-left: 15px;
-}
-
-.detail-aside nav { margin-top: 13px; border-top: 1px solid var(--line); padding-top: 13px; }
-.detail-aside h2 { font-size: .875rem; font-weight: 640; }
-.detail-aside ul { margin-top: 5px; }
-
-.detail-aside a {
-  display: block;
-  padding-block: 4px;
-  color: var(--body);
-  font-size: .875rem;
-  text-underline-offset: 3px;
-}
-
-.detail-aside a:hover { text-decoration: underline; }
-
 .prose {
-  grid-column: 1;
-  max-width: 68ch;
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
+  margin-top: 24px;
   color: var(--body);
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -514,19 +457,6 @@ body { min-height: 100vh; }
   .registry-page, .detail, .missing-page { padding-block: 28px 42px; }
   .integration { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; padding-top: 21px; }
   .integration p { max-width: 46ch; }
-
-  .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 21px; margin-top: 19px; }
-
-  .detail-aside {
-    position: static;
-    grid-column: 1;
-    grid-row: auto;
-    border-left: 0;
-    padding-left: 0;
-  }
-
-  .detail-aside ul { columns: 2; column-gap: 12px; }
-  .detail-aside li { break-inside: avoid; }
 }
 
 @media (max-width: 639px) {

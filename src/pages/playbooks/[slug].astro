@@ -11,9 +11,8 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props
-const { title, category, version, description, resources, name } = entry.data
-const { Content, headings } = await render(entry)
-const sections = headings.filter((heading) => heading.depth === 2)
+const { title, description, resources, name } = entry.data
+const { Content } = await render(entry)
 ---
 <SiteLayout title={title + ' — Factory Toolbox'} description={description}>
   <div class="site-container detail">
@@ -22,47 +21,22 @@ const sections = headings.filter((heading) => heading.depth === 2)
     </nav>
 
     <header class="detail-heading flex flex-wrap items-center justify-between">
-      <h1 class="page-title">{title}</h1>
+      <h1 class="page-title" id="playbook-title">{title}</h1>
       <a class="button" href={'/playbooks/' + name + '.md'}>Raw Markdown</a>
     </header>
 
-    <div class="detail-grid">
-      <section class="detail-summary" aria-labelledby="summary-title">
-        <h2 id="summary-title">Summary</h2>
-        <p>{description}</p>
-      </section>
-
-      <aside class="detail-aside" aria-label="Playbook information">
-        <dl class="detail-meta">
-          <div><dt>Category</dt><dd>{category}</dd></div>
-          <div><dt>Version</dt><dd class="version">{version}</dd></div>
-        </dl>
-        {(sections.length > 0 || resources.length > 0) && (
-          <nav aria-labelledby="contents-title">
-            <h2 id="contents-title">On this page</h2>
-            <ul>
-              {sections.map((heading) => (
-                <li><a href={'#' + heading.slug}>{heading.text}</a></li>
-              ))}
-              {resources.length > 0 && <li><a href="#resources">Supporting resources</a></li>}
-            </ul>
-          </nav>
-        )}
-      </aside>
-
-      <article class="prose">
-        <Content />
-        {resources.length > 0 && (
-          <section aria-labelledby="resources">
-            <h2 id="resources">Supporting resources</h2>
-            <ul>
-              {resources.map((resource) => (
-                <li><a href={resource.path.slice(2)}>{resource.title}</a></li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </article>
-    </div>
+    <article class="prose" aria-labelledby="playbook-title">
+      <Content />
+      {resources.length > 0 && (
+        <section aria-labelledby="resources">
+          <h2 id="resources">Supporting resources</h2>
+          <ul>
+            {resources.map((resource) => (
+              <li><a href={resource.path.slice(2)}>{resource.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
   </div>
 </SiteLayout>
