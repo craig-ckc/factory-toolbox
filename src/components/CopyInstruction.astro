@@ -1,21 +1,20 @@
 ---
 interface Props {
-  label: string
+  copyLabel: string
   instruction: string
   markdownPath: string
   linkLabel: string
 }
 
-const { label, instruction, markdownPath, linkLabel } = Astro.props
+const { copyLabel, instruction, markdownPath, linkLabel } = Astro.props
 const markdownUrl = new URL(markdownPath, Astro.site ?? Astro.url).href
 ---
 
 <div class="copy-instruction" data-copy-instruction>
-  <div class="copy-instruction-heading">
-    <p>{label}</p>
-    <button class="button" type="button" data-copy-button hidden>Copy</button>
-  </div>
-  <p class="copy-instruction-text" data-copy-text>{instruction + '\n'}<a href={markdownPath} aria-label={linkLabel + ' at ' + markdownUrl}>{markdownUrl}</a></p>
+  <p class="copy-instruction-text" data-copy-text>{instruction + ' '}<a href={markdownPath} aria-label={linkLabel + ' at ' + markdownUrl}>{markdownUrl}</a></p>
+  <button class="copy-button" type="button" aria-label={copyLabel} title={copyLabel} data-copy-button hidden>
+    <span class="copy-icon" aria-hidden="true"></span>
+  </button>
   <span class="sr-only" role="status" data-copy-status></span>
 </div>
 
@@ -26,13 +25,15 @@ const markdownUrl = new URL(markdownPath, Astro.site ?? Astro.url).href
     const status = panel.querySelector('[data-copy-status]')
     if (!content || !button || !status) continue
 
+    const copyLabel = button.title
     let resetTimer: number | undefined
     button.hidden = false
     button.addEventListener('click', async () => {
       window.clearTimeout(resetTimer)
       try {
         await navigator.clipboard.writeText(content.textContent ?? '')
-        button.textContent = 'Copied'
+        button.dataset.copied = ''
+        button.title = 'Copied'
         status.textContent = 'Instruction copied.'
       } catch {
         const selection = window.getSelection()
@@ -40,11 +41,13 @@ const markdownUrl = new URL(markdownPath, Astro.site ?? Astro.url).href
         range.selectNodeContents(content)
         selection?.removeAllRanges()
         selection?.addRange(range)
-        button.textContent = 'Copy selected text'
+        delete button.dataset.copied
+        button.title = 'Copy selected text'
         status.textContent = 'Instruction selected for manual copying.'
       }
       resetTimer = window.setTimeout(() => {
-        button.textContent = 'Copy'
+        delete button.dataset.copied
+        button.title = copyLabel
         status.textContent = ''
       }, 2500)
     })

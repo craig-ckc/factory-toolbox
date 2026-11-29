@@ -360,33 +360,25 @@ body { min-height: 100vh; }
 .button:disabled { opacity: .6; cursor: default; }
 
 .copy-instruction {
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--subtle);
-  padding: 9px 12px 12px;
-}
-
-.copy-instruction-heading {
   display: flex;
-  min-height: 34px;
-  flex-wrap: wrap;
+  min-height: 42px;
   align-items: center;
-  justify-content: space-between;
-  gap: 5px 12px;
-  font-size: .875rem;
-  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--subtle);
 }
-
-.copy-instruction-heading button { background: var(--panel); }
 
 .copy-instruction-text {
-  margin-top: 4px;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  padding: 9px 11px;
   color: var(--body);
   font-family: var(--font-mono);
   font-size: .875rem;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-  white-space: pre-line;
+  line-height: 1.5;
+  scrollbar-width: none;
+  white-space: nowrap;
 }
 
 .copy-instruction-text a {
@@ -397,6 +389,42 @@ body { min-height: 100vh; }
 }
 
 .copy-instruction-text a:hover { text-decoration-color: currentColor; }
+.copy-instruction-text a:focus-visible { outline-offset: -1px; }
+
+.copy-button {
+  display: grid;
+  width: 42px;
+  flex: none;
+  align-self: stretch;
+  place-items: center;
+  border-left: 1px solid var(--line);
+  border-radius: 0 5px 5px 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.copy-button:hover { background: var(--hover); color: var(--ink); }
+.copy-button:focus-visible { outline-offset: 2px; }
+
+.copy-icon { position: relative; width: 17px; height: 17px; }
+
+.copy-icon::before, .copy-icon::after {
+  position: absolute;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  content: "";
+}
+
+.copy-icon::before { inset: 1px 5px 5px 1px; border-right: 0; border-bottom: 0; }
+.copy-icon::after { inset: 4px 1px 1px 4px; }
+.copy-button[data-copied] .copy-icon::before { display: none; }
+
+.copy-button[data-copied] .copy-icon::after {
+  inset: 0 5px 4px 6px;
+  transform: rotate(45deg);
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+}
 
 .detail {
   max-width: 68ch;
