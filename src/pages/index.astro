@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro'
+import CopyInstruction from '../components/CopyInstruction.astro'
 import PlaybookLibrary from '../components/PlaybookLibrary'
 import { getPlaybooks } from '../lib/catalog'
 
@@ -10,68 +11,22 @@ const playbooks = (await getPlaybooks()).map(({ data }) => ({
   category: data.category,
   version: data.version,
 }))
-const repository = 'https://github.com/craig-ckc/factory-toolbox'
 ---
 <SiteLayout>
   <div class="site-container registry-page">
-    <h1 class="page-title" id="playbooks">Registry</h1>
-    <PlaybookLibrary client:load playbooks={playbooks} />
+    <header class="registry-intro" id="integration">
+      <h1 class="registry-wordmark">Factory <span>Toolbox</span></h1>
+      <CopyInstruction
+        label="Use the registry"
+        instruction="Read the registry and open the playbooks that apply to your task."
+        markdownPath="/registry.md"
+        linkLabel="Registry Markdown"
+      />
+    </header>
 
-    <section class="integration" id="integration" aria-labelledby="integration-title">
-      <div>
-        <h2 id="integration-title">Integration</h2>
-        <p>Give your agent these instructions. It can read the registry over HTTPS or from a local copy.</p>
-        <div class="integration-links flex flex-wrap">
-          <a href="/registry.md">Registry Markdown</a>
-          <a href={repository}>GitHub</a>
-          <a href={repository + '/archive/refs/heads/main.zip'}>Offline ZIP</a>
-        </div>
-      </div>
-      <div class="prompt">
-        <div class="prompt-heading">
-          <span>Agent instructions</span>
-          <button type="button" class="button" data-copy-prompt hidden>Copy</button>
-        </div>
-        <pre><code data-prompt>Read the Factory Toolbox registry at <span data-registry-url>/registry.md</span>.
-Use the descriptions to identify relevant playbooks.
-Open only those playbooks and any resources they need.
-If the registry is unavailable, continue with your existing workflow.</code></pre>
-        <span class="sr-only" role="status" data-copy-status></span>
-      </div>
+    <section class="registry-section" id="playbooks" aria-labelledby="playbooks-title">
+      <h2 id="playbooks-title">Playbooks</h2>
+      <PlaybookLibrary client:load playbooks={playbooks} />
     </section>
   </div>
 </SiteLayout>
-
-<script>
-  const registryUrl = document.querySelector('[data-registry-url]')
-  const prompt = document.querySelector('[data-prompt]')
-  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-prompt]')
-  const copyStatus = document.querySelector('[data-copy-status]')
-  let resetTimer: number | undefined
-
-  if (registryUrl) registryUrl.textContent = new URL('/registry.md', window.location.origin).href
-
-  if (prompt && copyButton && copyStatus) {
-    copyButton.hidden = false
-    copyButton.addEventListener('click', async () => {
-      window.clearTimeout(resetTimer)
-      try {
-        await navigator.clipboard.writeText(prompt.textContent?.trim() ?? '')
-        copyButton.textContent = 'Copied'
-        copyStatus.textContent = 'Agent instructions copied.'
-      } catch {
-        const selection = window.getSelection()
-        const range = document.createRange()
-        range.selectNodeContents(prompt)
-        selection?.removeAllRanges()
-        selection?.addRange(range)
-        copyButton.textContent = 'Copy selected text'
-        copyStatus.textContent = 'Instructions selected for manual copying.'
-      }
-      resetTimer = window.setTimeout(() => {
-        copyButton.textContent = 'Copy'
-        copyStatus.textContent = ''
-      }, 2500)
-    })
-  }
-</script>

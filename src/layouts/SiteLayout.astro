@@ -34,17 +34,14 @@ const {
     <header class="site-header">
       <div class="site-container header-inner">
         <a class="brand" href="/">Factory Toolbox</a>
-        <nav class="header-nav flex items-center" aria-label="Main navigation">
-          <a href="/#integration">Integration</a>
-          <label class="theme-picker select-chevron" data-theme-control hidden>
-            <span class="sr-only">Color theme</span>
-            <select data-theme-picker>
-              <option value="system">System theme</option>
-              <option value="light">Light mode</option>
-              <option value="dark">Dark mode</option>
-            </select>
-          </label>
-        </nav>
+        <label class="theme-picker select-chevron" data-theme-control hidden>
+          <span class="sr-only">Color theme</span>
+          <select data-theme-picker>
+            <option value="system">System theme</option>
+            <option value="light">Light mode</option>
+            <option value="dark">Dark mode</option>
+          </select>
+        </label>
       </div>
     </header>
     <main id="main-content"><slot /></main>

@@ -76,16 +76,16 @@ body { min-height: 100vh; }
   white-space: nowrap;
 }
 
-.header-nav { gap: 20px; }
-
-.header-nav a, .breadcrumb a, .integration-links a {
+.breadcrumb a {
   color: var(--body);
   font-size: .875rem;
   font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
   text-underline-offset: 3px;
 }
 
-.header-nav a:hover, .breadcrumb a:hover, .integration-links a:hover { text-decoration: underline; }
+.breadcrumb a:hover { text-decoration-color: currentColor; }
 
 .theme-picker { position: relative; }
 
@@ -126,10 +126,49 @@ body { min-height: 100vh; }
   line-height: 1.1;
 }
 
+.registry-intro {
+  display: grid;
+  justify-items: center;
+  gap: 25px;
+  padding-top: 14px;
+  scroll-margin-top: 24px;
+}
+
+.registry-wordmark {
+  font-size: clamp(1.875rem, 6.75vw, 4.125rem);
+  font-weight: 850;
+  letter-spacing: -.07em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.registry-wordmark span {
+  display: inline-block;
+  border-radius: .075em;
+  background: var(--ink);
+  padding: .04em .14em .09em .09em;
+  color: var(--page);
+}
+
+.registry-intro .copy-instruction { width: min(100%, 608px); }
+
+.registry-section {
+  margin-top: 44px;
+  scroll-margin-top: 24px;
+}
+
+.registry-section > h2 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+
 .registry-directory {
   --registry-gutter: 8px;
   --meta-width: 198px;
-  margin-top: 21px;
+  margin-top: 14px;
 }
 
 .registry-controls { margin-bottom: 12px; }
@@ -246,7 +285,7 @@ body { min-height: 100vh; }
 .registry-row:hover, .registry-row:focus-visible { background: var(--hover); }
 .registry-row:focus-visible { outline-offset: -2px; }
 
-.registry-row h2 {
+.registry-row h3 {
   font-size: 1rem;
   font-weight: 640;
   letter-spacing: -.022em;
@@ -255,7 +294,7 @@ body { min-height: 100vh; }
   text-underline-offset: 3px;
 }
 
-.registry-row:hover h2, .registry-row:focus-visible h2 { text-decoration: underline; }
+.registry-row:hover h3, .registry-row:focus-visible h3 { text-decoration: underline; }
 
 .registry-row p {
   margin-top: 2px;
@@ -320,81 +359,56 @@ body { min-height: 100vh; }
 .button:hover:not(:disabled) { background: var(--hover); border-color: var(--control-line); }
 .button:disabled { opacity: .6; cursor: default; }
 
-.integration {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
-  align-items: start;
-  gap: 32px;
-  margin-top: 42px;
-  border-top: 1px solid var(--line);
-  padding-top: 28px;
-  scroll-margin-top: 20px;
-}
-
-.integration h2 {
-  font-size: 1.45rem;
-  font-weight: 630;
-  letter-spacing: -.04em;
-  line-height: 1.2;
-}
-
-.integration p {
-  max-width: 34ch;
-  margin-top: 8px;
-  color: var(--body);
-  line-height: 1.55;
-}
-
-.integration-links { gap: 8px 16px; margin-top: 13px; }
-.integration-links a, .breadcrumb a { text-decoration: underline; text-decoration-color: var(--control-line); }
-
-.prompt {
-  overflow: hidden;
+.copy-instruction {
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
+  border-radius: 7px;
+  background: var(--subtle);
+  padding: 9px 12px 12px;
 }
 
-.prompt-heading {
+.copy-instruction-heading {
   display: flex;
-  min-height: 46px;
+  min-height: 34px;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px solid var(--line);
-  background: var(--subtle);
-  padding: 5px 10px 5px 13px;
+  gap: 5px 12px;
   font-size: .875rem;
-  font-weight: 580;
+  font-weight: 600;
 }
 
-.prompt pre {
-  padding: 12px 13px 15px;
+.copy-instruction-heading button { background: var(--panel); }
+
+.copy-instruction-text {
+  margin-top: 4px;
   color: var(--body);
-  font-size: .8125rem;
-  line-height: 1.7;
-  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: .875rem;
+  line-height: 1.65;
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 
-.prompt [data-registry-url] { color: var(--ink); }
+.copy-instruction-text a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+}
+
+.copy-instruction-text a:hover { text-decoration-color: currentColor; }
 
 .detail {
   max-width: 68ch;
   padding-top: 30px;
 }
 
-.detail-heading {
-  gap: 10px 20px;
-  margin-top: 18px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 17px;
-}
-
+.detail-heading { margin-top: 17px; }
 .detail-heading h1 { overflow-wrap: anywhere; }
+.detail-heading .copy-instruction { margin-top: 16px; }
 
 .prose {
-  margin-top: 24px;
+  margin-top: 28px;
   color: var(--body);
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -455,8 +469,8 @@ body { min-height: 100vh; }
 @media (max-width: 710px) {
   .site-container { width: calc(100% - 32px); }
   .registry-page, .detail, .missing-page { padding-block: 28px 42px; }
-  .integration { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; padding-top: 21px; }
-  .integration p { max-width: 46ch; }
+  .registry-intro { gap: 19px; padding-top: 5px; }
+  .registry-section { margin-top: 33px; }
 }
 
 @media (max-width: 639px) {
@@ -471,6 +485,5 @@ body { min-height: 100vh; }
 
 @media (max-width: 380px) {
   .header-inner { gap: 7px 10px; }
-  .header-nav { gap: 10px; }
   .brand { font-size: .97rem; }
 }

@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content'
+import CopyInstruction from '../../components/CopyInstruction.astro'
 import SiteLayout from '../../layouts/SiteLayout.astro'
 import { getPlaybooks } from '../../lib/catalog'
 
@@ -20,9 +21,14 @@ const { Content } = await render(entry)
       <a href="/#playbooks">Registry</a>
     </nav>
 
-    <header class="detail-heading flex flex-wrap items-center justify-between">
+    <header class="detail-heading">
       <h1 class="page-title" id="playbook-title">{title}</h1>
-      <a class="button" href={'/playbooks/' + name + '.md'}>Raw Markdown</a>
+      <CopyInstruction
+        label="Use this playbook"
+        instruction="Read and follow this playbook for the current task."
+        markdownPath={'/playbooks/' + name + '.md'}
+        linkLabel="Raw Markdown"
+      />
     </header>
 
     <article class="prose" aria-labelledby="playbook-title">

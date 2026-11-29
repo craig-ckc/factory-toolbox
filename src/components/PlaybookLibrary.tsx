@@ -122,7 +122,7 @@ export default function PlaybookLibrary({ playbooks }: { playbooks: Playbook[] }
                     aria-describedby={descriptionId + ' ' + metadataId}
                   >
                     <div className="min-w-0">
-                      <h2 id={titleId}>{playbook.title}</h2>
+                      <h3 id={titleId}>{playbook.title}</h3>
                       <p id={descriptionId}>{playbook.description}</p>
                     </div>
                     <div className="entry-meta" id={metadataId}>
