@@ -108,24 +108,31 @@ export default function PlaybookLibrary({ playbooks }: { playbooks: Playbook[] }
             <div className="entry-meta"><span>Category</span><span>Version</span></div>
           </div>
           <ul className="registry-rows" role="list" aria-label="Playbooks">
-            {visible.map(({ playbook }) => (
-              <li key={playbook.name}>
-                <a
-                  className="registry-row entry-grid"
-                  href={'/playbooks/' + playbook.name}
-                  aria-labelledby={'playbook-' + playbook.name}
-                >
-                  <div className="min-w-0">
-                    <h2 id={'playbook-' + playbook.name}>{playbook.title}</h2>
-                    <p>{playbook.description}</p>
-                  </div>
-                  <div className="entry-meta">
-                    <span><span className="sr-only">Category: </span>{playbook.category}</span>
-                    <span className="version"><span className="sr-only">Version: </span>{playbook.version}</span>
-                  </div>
-                </a>
-              </li>
-            ))}
+            {visible.map(({ playbook }) => {
+              const titleId = 'playbook-title-' + playbook.name
+              const descriptionId = 'playbook-description-' + playbook.name
+              const metadataId = 'playbook-metadata-' + playbook.name
+
+              return (
+                <li key={playbook.name}>
+                  <a
+                    className="registry-row entry-grid"
+                    href={'/playbooks/' + playbook.name}
+                    aria-labelledby={titleId}
+                    aria-describedby={descriptionId + ' ' + metadataId}
+                  >
+                    <div className="min-w-0">
+                      <h2 id={titleId}>{playbook.title}</h2>
+                      <p id={descriptionId}>{playbook.description}</p>
+                    </div>
+                    <div className="entry-meta" id={metadataId}>
+                      <span><span className="sr-only">Category: </span>{playbook.category}</span>
+                      <span className="version"><span className="sr-only">Version: </span>{playbook.version}</span>
+                    </div>
+                  </a>
+                </li>
+              )
+            })}
           </ul>
         </>
       ) : (
