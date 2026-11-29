@@ -1,8 +1,8 @@
 # Factory Toolbox
 
-A searchable playbook library for people and a plain Markdown registry for AI agents. The Astro site renders the same Markdown files it serves to agents.
+A searchable directory of playbooks for AI agents. The site and Markdown registry use the same authored playbooks.
 
-## Run locally
+## Develop
 
 Use Node.js 22.12 or later.
 
@@ -13,12 +13,8 @@ npm run check
 npm run build
 ```
 
-## Find playbooks
+## Publish a playbook
 
-Open [registry.md](./registry.md) over HTTPS or from a local copy of the repository. The index links to the full instructions in `playbooks/`. Supporting worksheets live in `resources/`. The repo can be cloned for Git access or downloaded as a ZIP for offline use.
+Add a kebab-case Markdown file to `playbooks/` with its name, title, description, category, version, and order in frontmatter. Put supporting files in `resources/` and link to them with paths such as `../resources/reference-audit.md`.
 
-## Edit the library
-
-Add or update a Markdown file in `playbooks/`. Use a filename matching the frontmatter `name`, and include `title`, `description`, `category`, `version`, and `order`. Link resources with a relative path such as `../resources/reference-audit.md`.
-
-Run `npm run registry:sync` after changing catalogue metadata. Commit `registry.md` with the playbook changes so the offline copy matches the website.
+Run `npm run registry:sync` after editing catalogue metadata. Commit the generated [Markdown registry](registry.md) along with its source playbooks.

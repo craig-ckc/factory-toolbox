@@ -1,4 +1,4 @@
 import registry from '../../registry.md?raw'
-import { markdownResponse } from '../lib/catalog'
+import { markdown } from '../lib/raw-markdown'
 
-export const GET = () => markdownResponse(registry)
+export const GET = () => markdown(registry)

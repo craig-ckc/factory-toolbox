@@ -1,46 +1,37 @@
 ---
 import { render } from 'astro:content'
-import InstructionStrip from '../../components/instruction-strip.astro'
-import SiteLayout from '../../layouts/site-layout.astro'
-import { getPlaybooks } from '../../lib/catalog'
+import AgentInstruction from '../../components/agent-instruction.astro'
+import Shell from '../../layouts/shell.astro'
+import { listPlaybooks } from '../../lib/playbooks'
 
 export async function getStaticPaths() {
-  return (await getPlaybooks()).map((entry) => ({
-    params: { slug: entry.data.name },
-    props: { entry },
+  return (await listPlaybooks()).map((playbook) => ({
+    params: { slug: playbook.data.name },
+    props: { playbook },
   }))
 }
 
-const { entry } = Astro.props
-const { title, description, resources, name } = entry.data
-const { Content } = await render(entry)
+const { playbook } = Astro.props
+const { name, title, description, resources } = playbook.data
+const { Content } = await render(playbook)
 ---
-<SiteLayout title={title + ' — Factory Toolbox'} description={description}>
-  <div class="page-frame playbook-page">
-    <nav class="document-navigation" aria-label="Breadcrumb">
-      <a href="/#playbooks">Registry</a>
-    </nav>
-    <h1 class="document-title" id="playbook-title">{title}</h1>
-    <div class="document-instruction">
-      <InstructionStrip
-        copyLabel="Copy playbook instruction"
-        instruction="Follow"
-        markdownPath={'/playbooks/' + name + '.md'}
-        linkLabel="Raw Markdown"
-      />
+<Shell title={title + ' — Factory Toolbox'} description={description}>
+  <div class="wrap detail-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#playbooks">All playbooks</a></nav>
+    <h1 class="detail-title" id="playbook-title">{title}</h1>
+    <div class="detail-command">
+      <AgentInstruction route={'/playbooks/' + name + '.md'} purpose="playbook" />
     </div>
-    <article class="playbook-content" aria-labelledby="playbook-title">
+    <article class="reading" aria-labelledby="playbook-title">
       <Content />
       {resources.length > 0 && (
         <section aria-labelledby="resources">
           <h2 id="resources">Supporting resources</h2>
           <ul>
-            {resources.map((resource) => (
-              <li><a href={resource.path.slice(2)}>{resource.title}</a></li>
-            ))}
+            {resources.map(({ path, title }) => <li><a href={path.slice(2)}>{title}</a></li>)}
           </ul>
         </section>
       )}
     </article>
   </div>
-</SiteLayout>
+</Shell>

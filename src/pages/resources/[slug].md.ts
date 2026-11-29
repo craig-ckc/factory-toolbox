@@ -1,5 +1,4 @@
-import type { APIRoute } from 'astro'
-import { markdownResponse } from '../../lib/catalog'
+import { markdownRoutes, serveMarkdown } from '../../lib/raw-markdown'
 
 const sources = import.meta.glob<string>('../../../resources/*.md', {
   eager: true,
@@ -7,11 +6,5 @@ const sources = import.meta.glob<string>('../../../resources/*.md', {
   import: 'default',
 })
 
-export function getStaticPaths() {
-  return Object.entries(sources).map(([path, source]) => ({
-    params: { slug: path.split('/').at(-1)?.replace(/\.md$/, '') },
-    props: { source },
-  }))
-}
-
-export const GET: APIRoute = ({ props }) => markdownResponse(props.source)
+export const getStaticPaths = () => markdownRoutes(sources)
+export const GET = serveMarkdown

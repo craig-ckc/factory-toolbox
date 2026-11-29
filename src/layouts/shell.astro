@@ -1,0 +1,63 @@
+---
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
+import '../styles/site.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const { title = 'Factory Toolbox', description = 'A directory of playbooks for AI agents.' } = Astro.props
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('factory-toolbox-theme')
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-content">
+        <a class="home-link" href="/">Factory Toolbox</a>
+        <select class="theme-control" aria-label="Color theme" data-theme-control hidden>
+          <option value="system">System theme</option>
+          <option value="dark">Dark mode</option>
+          <option value="light">Light mode</option>
+        </select>
+      </div>
+    </header>
+    <main id="main-content"><slot /></main>
+  </body>
+</html>
+
+<script>
+  const control = document.querySelector<HTMLSelectElement>('[data-theme-control]')
+  const root = document.documentElement
+
+  if (control) {
+    control.value = root.dataset.theme ?? 'system'
+    control.hidden = false
+    control.addEventListener('change', () => {
+      const theme = control.value
+      if (theme === 'system') delete root.dataset.theme
+      else root.dataset.theme = theme
+
+      try {
+        if (theme === 'system') localStorage.removeItem('factory-toolbox-theme')
+        else localStorage.setItem('factory-toolbox-theme', theme)
+      } catch {}
+    })
+  }
+</script>

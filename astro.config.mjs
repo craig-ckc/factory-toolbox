@@ -1,12 +1,12 @@
-import react from '@astrojs/react'
-import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
+import react from '@astrojs/react'
+import tailwind from '@tailwindcss/vite'
 
 export default defineConfig({
   site: 'https://factorytoolbox.vercel.app',
   output: 'static',
   trailingSlash: 'never',
-  integrations: [react()],
   markdown: { syntaxHighlight: false },
-  vite: { plugins: [tailwindcss()] },
+  integrations: [react()],
+  vite: { plugins: [tailwind()] },
 })

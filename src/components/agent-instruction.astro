@@ -1,0 +1,57 @@
+---
+interface Props {
+  route: string
+  purpose: 'registry' | 'playbook'
+}
+
+const { route, purpose } = Astro.props
+const destination = new URL(route, Astro.site ?? Astro.url)
+const url = destination.href
+const prefix = purpose === 'registry' ? 'Read ' : 'Follow '
+const copyLabel = purpose === 'registry' ? 'Copy registry instruction' : 'Copy playbook instruction'
+const linkLabel = purpose === 'registry' ? 'Registry Markdown' : 'Raw Markdown'
+---
+<div class="agent-instruction" data-agent-instruction={prefix + url}>
+  <p class="agent-text" data-agent-text>{prefix}<a href={route} title={url} aria-label={linkLabel + ' at ' + url}><span class="agent-origin">{destination.origin}</span><wbr />{destination.pathname}</a></p>
+  <button class="agent-copy" type="button" data-agent-copy aria-label={copyLabel} title={copyLabel} hidden>
+    <span class="copy-glyph" aria-hidden="true"></span>
+    <span class="copy-confirmation" aria-hidden="true">Copied</span>
+  </button>
+  <span role="status" class="sr-only" data-agent-status></span>
+</div>
+
+<script>
+  for (const block of document.querySelectorAll<HTMLElement>('[data-agent-instruction]')) {
+    const button = block.querySelector<HTMLButtonElement>('[data-agent-copy]')
+    const text = block.querySelector('[data-agent-text]')
+    const status = block.querySelector('[data-agent-status]')
+    const instruction = block.dataset.agentInstruction
+    if (!button || !text || !status || !instruction) continue
+
+    const label = button.title
+    let timeout: number | undefined
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      window.clearTimeout(timeout)
+      try {
+        await navigator.clipboard.writeText(instruction)
+        button.dataset.copied = ''
+        status.textContent = 'Instruction copied.'
+      } catch {
+        const selection = window.getSelection()
+        const range = document.createRange()
+        range.selectNodeContents(text)
+        selection?.removeAllRanges()
+        selection?.addRange(range)
+        delete button.dataset.copied
+        button.title = 'Copy selected text'
+        status.textContent = 'Instruction selected for manual copying.'
+      }
+      timeout = window.setTimeout(() => {
+        delete button.dataset.copied
+        button.title = label
+        status.textContent = ''
+      }, 2500)
+    })
+  }
+</script>

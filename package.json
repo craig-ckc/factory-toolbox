@@ -1,17 +1,15 @@
 {
   "name": "factory-toolbox",
-  "version": "0.1.0",
   "private": true,
+  "version": "0.1.0",
   "type": "module",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "engines": { "node": ">=22.12.0" },
   "scripts": {
     "dev": "astro dev",
-    "registry:sync": "node scripts/sync-registry.mjs",
-    "check": "node scripts/sync-registry.mjs --check && astro check",
-    "build": "node scripts/sync-registry.mjs --check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "registry:sync": "node scripts/update-registry.mjs",
+    "check": "node scripts/update-registry.mjs --check && astro check",
+    "build": "node scripts/update-registry.mjs --check && astro build"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.0",

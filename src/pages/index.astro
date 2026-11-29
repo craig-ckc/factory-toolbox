@@ -1,35 +1,30 @@
 ---
-import InstructionStrip from '../components/instruction-strip.astro'
-import PlaybookDirectory from '../components/playbook-directory'
-import SiteLayout from '../layouts/site-layout.astro'
-import { getPlaybooks } from '../lib/catalog'
+import AgentInstruction from '../components/agent-instruction.astro'
+import PlaybookIndex from '../components/playbook-index'
+import Shell from '../layouts/shell.astro'
+import { listPlaybooks } from '../lib/playbooks'
 
-const playbooks = (await getPlaybooks()).map(({ data }) => ({
-  name: data.name,
-  title: data.title,
-  description: data.description,
-  category: data.category,
-  version: data.version,
-}))
+const entries = (await listPlaybooks()).map(({ data: { name, title, description, category } }) =>
+  ({ name, title, description, category }),
+)
 ---
-<SiteLayout>
-  <div class="page-frame registry-page">
-    <header class="registry-masthead">
-      <h1 class="registry-name">Factory <span>Toolbox</span></h1>
-      <p class="registry-description">Reusable playbooks for AI agents. Find a workflow and give it to your agent.</p>
-      <div class="registry-setup" id="integration">
-        <InstructionStrip
-          copyLabel="Copy registry instruction"
-          instruction="Find playbooks at"
-          markdownPath="/registry.md"
-          linkLabel="Registry Markdown"
-        />
+<Shell title="Factory Toolbox — Playbook directory">
+  <div class="wrap directory-page">
+    <section class="masthead" aria-labelledby="factory-title">
+      <h1 id="factory-title" class="factory-title">
+        <span class="sr-only">Factory </span>
+        <span class="factory-art" aria-hidden="true"></span>
+        <span class="factory-label">Toolbox</span>
+      </h1>
+      <div class="masthead-start" id="integration">
+        <p class="masthead-intro">Playbooks for your AI agent.</p>
+        <AgentInstruction route="/registry.md" purpose="registry" />
       </div>
-    </header>
+    </section>
 
-    <section class="directory-section" id="playbooks" aria-labelledby="playbooks-title">
+    <section class="catalog" id="playbooks" aria-labelledby="playbooks-title">
       <h2 id="playbooks-title">Playbooks</h2>
-      <PlaybookDirectory client:load playbooks={playbooks} />
+      <PlaybookIndex client:load entries={entries} />
     </section>
   </div>
-</SiteLayout>
+</Shell>
