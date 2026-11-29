@@ -1,7 +1,6 @@
 ---
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
-import { BookOpen, Briefcase, GitBranch } from 'lucide-react'
 import '../styles/global.css'
 
 interface Props {
@@ -10,10 +9,9 @@ interface Props {
 }
 
 const {
-  title = 'Factory Toolbox — Playbooks for AI agents',
-  description = 'A searchable library of versioned playbooks for Codex, Claude, Cursor, and any agent that can read Markdown.',
+  title = 'Registry — Factory Toolbox',
+  description = 'A searchable registry of versioned playbooks for AI agents.',
 } = Astro.props
-const repository = 'https://github.com/craig-ckc/factory-toolbox'
 ---
 <!doctype html>
 <html lang="en">
@@ -21,38 +19,56 @@ const repository = 'https://github.com/craig-ckc/factory-toolbox'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f8faf8" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>{title}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('factory-toolbox-theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="site-container header-inner">
-        <a class="brand" href="/">
-          <span class="brand-symbol"><Briefcase size={18} strokeWidth={2} aria-hidden="true" /></span>
-          <span>Factory<span class="brand-accent"> Toolbox</span></span>
-        </a>
-        <nav class="header-nav" aria-label="Main navigation">
-          <a href="/#playbooks">Playbooks</a>
+        <a class="brand" href="/">Factory Toolbox</a>
+        <nav class="header-nav flex items-center" aria-label="Main navigation">
           <a href="/#integration">Integration</a>
+          <label class="theme-picker select-chevron" data-theme-control hidden>
+            <span class="sr-only">Color theme</span>
+            <select data-theme-picker>
+              <option value="system">System theme</option>
+              <option value="light">Light mode</option>
+              <option value="dark">Dark mode</option>
+            </select>
+          </label>
         </nav>
-        <a class="button button-small button-secondary github-button" href={repository}>
-          <GitBranch size={17} aria-hidden="true" /> <span>GitHub</span>
-        </a>
       </div>
     </header>
     <main id="main-content"><slot /></main>
-    <footer class="site-footer">
-      <div class="site-container footer-inner">
-        <a class="footer-brand" href="/">
-          <Briefcase size={18} aria-hidden="true" /> Factory Toolbox
-        </a>
-        <nav aria-label="Footer navigation">
-          <a href="/registry.md"><BookOpen size={16} aria-hidden="true" /> Registry</a>
-          <a href={repository}><GitBranch size={16} aria-hidden="true" /> GitHub</a>
-        </nav>
-      </div>
-    </footer>
   </body>
 </html>
+
+<script>
+  const picker = document.querySelector<HTMLSelectElement>('[data-theme-picker]')
+  const control = document.querySelector<HTMLElement>('[data-theme-control]')
+  const root = document.documentElement
+
+  if (picker && control) {
+    picker.value = root.dataset.theme ?? 'system'
+    control.hidden = false
+
+    picker.addEventListener('change', () => {
+      const theme = picker.value
+      try {
+        if (theme === 'system') localStorage.removeItem('factory-toolbox-theme')
+        else localStorage.setItem('factory-toolbox-theme', theme)
+      } catch {}
+
+      if (theme === 'system') delete root.dataset.theme
+      else root.dataset.theme = theme
+    })
+  }
+</script>

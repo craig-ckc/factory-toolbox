@@ -1,55 +1,36 @@
 ---
-import { BookOpen, Braces, Check, Copy, Download, GitBranch, Terminal } from 'lucide-react'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import PlaybookLibrary from '../components/PlaybookLibrary'
 import { getPlaybooks } from '../lib/catalog'
 
-const playbooks = (await getPlaybooks()).map((entry) => entry.data)
+const playbooks = (await getPlaybooks()).map(({ data }) => ({
+  name: data.name,
+  title: data.title,
+  description: data.description,
+  category: data.category,
+  version: data.version,
+}))
 const repository = 'https://github.com/craig-ckc/factory-toolbox'
 ---
 <SiteLayout>
-  <div class="site-container">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Playbooks for<br /><span>AI agents.</span></h1>
-        <p>Practical workflows for Codex, Claude, Cursor, and any agent that can read Markdown.</p>
-        <div class="hero-actions flex flex-wrap gap-3">
-          <a class="button button-primary" href="#playbooks"><BookOpen size={18} aria-hidden="true" /> Browse playbooks</a>
-          <a class="button button-secondary" href="#integration"><Terminal size={18} aria-hidden="true" /> Connect an agent</a>
+  <div class="site-container registry-page">
+    <h1 class="page-title" id="playbooks">Registry</h1>
+    <PlaybookLibrary client:load playbooks={playbooks} />
+
+    <section class="integration" id="integration" aria-labelledby="integration-title">
+      <div>
+        <h2 id="integration-title">Integration</h2>
+        <p>Give your agent these instructions. It can read the registry over HTTPS or from a local copy.</p>
+        <div class="integration-links flex flex-wrap">
+          <a href="/registry.md">Registry Markdown</a>
+          <a href={repository}>GitHub</a>
+          <a href={repository + '/archive/refs/heads/main.zip'}>Offline ZIP</a>
         </div>
       </div>
-      <div class="hero-art">
-        <img src="/toolbox.webp" alt="" width="1200" height="800" fetchpriority="high" />
-      </div>
-    </section>
-
-    <section class="library section-rule" id="playbooks" aria-labelledby="library-title">
-      <div class="section-heading">
-        <h2 id="library-title">Playbook library</h2>
-        <p>Find step-by-step guidance for the work you’re doing.</p>
-      </div>
-      <PlaybookLibrary client:load playbooks={playbooks} />
-    </section>
-
-    <section class="integration section-rule" id="integration" aria-labelledby="integration-title">
-      <div class="integration-copy section-heading">
-        <h2 id="integration-title">Connect an agent</h2>
-        <p>Paste these instructions into your agent’s workflow. It can read the registry over HTTPS, from a Git checkout, or from an offline copy.</p>
-        <div class="integration-links flex flex-wrap gap-2">
-          <a class="button button-secondary button-small" href="/registry.md"><Braces size={17} aria-hidden="true" /> Registry.md</a>
-          <a class="button button-secondary button-small" href={repository}><GitBranch size={16} aria-hidden="true" /> Git repository</a>
-          <a class="button button-secondary button-small" href={repository + '/archive/refs/heads/main.zip'}><Download size={16} aria-hidden="true" /> Offline ZIP</a>
-        </div>
-      </div>
-
       <div class="prompt">
         <div class="prompt-heading">
-          <span><Terminal size={17} aria-hidden="true" /> Agent instructions</span>
-          <button type="button" class="copy-button" data-copy-prompt>
-            <Copy size={15} className="copy-icon" aria-hidden="true" />
-            <Check size={15} className="copied-icon" aria-hidden="true" />
-            <span data-copy-label>Copy</span>
-          </button>
+          <span>Agent instructions</span>
+          <button type="button" class="button" data-copy-prompt hidden>Copy</button>
         </div>
         <pre><code data-prompt>Read the Factory Toolbox registry at <span data-registry-url>/registry.md</span>.
 Use the descriptions to identify relevant playbooks.
@@ -65,19 +46,18 @@ If the registry is unavailable, continue with your existing workflow.</code></pr
   const registryUrl = document.querySelector('[data-registry-url]')
   const prompt = document.querySelector('[data-prompt]')
   const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-prompt]')
-  const copyLabel = document.querySelector('[data-copy-label]')
   const copyStatus = document.querySelector('[data-copy-status]')
   let resetTimer: number | undefined
 
   if (registryUrl) registryUrl.textContent = new URL('/registry.md', window.location.origin).href
 
-  if (prompt && copyButton && copyLabel && copyStatus) {
+  if (prompt && copyButton && copyStatus) {
+    copyButton.hidden = false
     copyButton.addEventListener('click', async () => {
       window.clearTimeout(resetTimer)
       try {
         await navigator.clipboard.writeText(prompt.textContent?.trim() ?? '')
-        copyButton.dataset.copied = 'true'
-        copyLabel.textContent = 'Copied'
+        copyButton.textContent = 'Copied'
         copyStatus.textContent = 'Agent instructions copied.'
       } catch {
         const selection = window.getSelection()
@@ -85,13 +65,11 @@ If the registry is unavailable, continue with your existing workflow.</code></pr
         range.selectNodeContents(prompt)
         selection?.removeAllRanges()
         selection?.addRange(range)
-        delete copyButton.dataset.copied
-        copyLabel.textContent = 'Copy selected text'
+        copyButton.textContent = 'Copy selected text'
         copyStatus.textContent = 'Instructions selected for manual copying.'
       }
       resetTimer = window.setTimeout(() => {
-        delete copyButton.dataset.copied
-        copyLabel.textContent = 'Copy'
+        copyButton.textContent = 'Copy'
         copyStatus.textContent = ''
       }, 2500)
     })

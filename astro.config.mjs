@@ -6,5 +6,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   integrations: [react()],
+  markdown: { syntaxHighlight: false },
   vite: { plugins: [tailwindcss()] },
 })
